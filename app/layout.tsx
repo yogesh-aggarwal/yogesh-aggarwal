@@ -1,6 +1,6 @@
 import "./globals.css"
 
-import { Analytics } from "@vercel/analytics/react"
+import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Metadata } from "next"
 import Script from "next/script"
@@ -42,8 +42,6 @@ export default function RootLayout({
 }>) {
    return (
       <html lang="en">
-         <Analytics />
-         <SpeedInsights />
          <Script
             src="https://datafa.st/js/script.js"
             data-website-id="dfid_CjdX9OpCAEEozLakfa5Bc"
@@ -68,7 +66,11 @@ export default function RootLayout({
                `,
             }}
          />
-         <body>{children}</body>
+         <body>
+            {children}
+            <Analytics />
+            <SpeedInsights />
+         </body>
       </html>
    )
 }
